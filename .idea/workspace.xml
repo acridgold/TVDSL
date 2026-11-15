@@ -4,31 +4,46 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ef89118c-623f-4b51-a88e-678f7c90311b" name="Changes" comment="1. Kusok govna Done">
-      <change afterPath="$PROJECT_DIR$/Parser/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/REPORT.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/ast_nodes.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/cli.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/examples/errors.fun" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/examples/fib.fun" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/funny_parser.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/grammar.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/parser_visualization.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/make_snapshots.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/programs/ok_arrays.fun" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/programs/ok_contracts.fun" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/programs/ok_control.fun" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/programs/ok_expr.fun" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/programs/ok_user_sample.fun" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/snapshots/ok_arrays.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/snapshots/ok_contracts.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/snapshots/ok_control.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/snapshots/ok_expr.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/snapshots/ok_user_sample.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Parser/tests/test_parser.py" afterDir="false" />
+    <list default="true" id="ef89118c-623f-4b51-a88e-678f7c90311b" name="Changes" comment="2. Boolshit Done">
+      <change afterPath="$PROJECT_DIR$/Semantics/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/REPORT.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/_paths.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/checker.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/examples/errors.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/examples/ok.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/ftypes.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/semantic_cli.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/symtab.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_array_index.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_cond_type.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_multiple_errors.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_no_cascade.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_not_array.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_redecl.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_type_mismatch.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_undeclared.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_unknown_func.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_while_cond.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_wrong_arg_type.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/neg_wrong_argc.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/pos_array.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/pos_bool.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/pos_call.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/pos_mutual_recursion.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/pos_nested.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/pos_requires_ensures.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/pos_shadowing.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/pos_types_ok.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/pos_var_infer.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/programs/pos_while.fun" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Semantics/tests/test_semantic.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lexer/lexer.py" beforeDir="false" afterPath="$PROJECT_DIR$/Lexer/lexer.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lexer/tests/test_lexer.py" beforeDir="false" afterPath="$PROJECT_DIR$/Lexer/tests/test_lexer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Parser/ast_nodes.py" beforeDir="false" afterPath="$PROJECT_DIR$/Parser/ast_nodes.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Parser/funny_parser.py" beforeDir="false" afterPath="$PROJECT_DIR$/Parser/funny_parser.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Parser/grammar.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Parser/grammar.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Parser/tests/test_parser.py" beforeDir="false" afterPath="$PROJECT_DIR$/Parser/tests/test_parser.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,6 +72,65 @@
     &quot;accountId&quot;: &quot;f6b77afd-1129-44f9-8ac4-ffb89a4faa67&quot;
   }
 }</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.000592868595896" />
+      <entry key="MS500" value="1.226251616210908" />
+      <entry key="S2" value="1.6959819573058514" />
+      <entry key="S5" value="2.055360545939446" />
+      <entry key="S10" value="2.549486340310151" />
+      <entry key="S30" value="3.586654923330612" />
+      <entry key="S60" value="4.8619110643860095" />
+      <entry key="M2" value="6.775559408681418" />
+      <entry key="M5" value="9.207116097617757" />
+      <entry key="M10" value="10.44049970929701" />
+      <entry key="M15" value="10.919423191013843" />
+      <entry key="M30" value="11.437920012432613" />
+      <entry key="H1" value="11.713243525064474" />
+      <entry key="H2" value="11.855157386258734" />
+      <entry key="H4" value="11.92720808187995" />
+      <entry key="D1" value="11.987816151211062" />
+      <entry key="W1" value="11.998258174968806" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.889358803256688" />
+      <entry key="MS500" value="1.1967732828061746" />
+      <entry key="S2" value="1.6852340523785632" />
+      <entry key="S5" value="2.0493607200666655" />
+      <entry key="S10" value="2.5450596097819944" />
+      <entry key="S30" value="3.5841663655872273" />
+      <entry key="S60" value="4.859249089746521" />
+      <entry key="M2" value="6.772159182356301" />
+      <entry key="M5" value="9.204165376942967" />
+      <entry key="M10" value="10.438529055739055" />
+      <entry key="M15" value="10.917971715864008" />
+      <entry key="M30" value="11.437116968862565" />
+      <entry key="H1" value="11.712820919572016" />
+      <entry key="H2" value="11.854940576452192" />
+      <entry key="H4" value="11.927098269599977" />
+      <entry key="D1" value="11.987797651044652" />
+      <entry key="W1" value="11.99825552720105" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4,
   &quot;fromUser&quot;: false
@@ -72,22 +146,30 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python tests.Python tests for Semantics._paths.TestIsValid.executor": "Run",
+    "Python tests.Python tests in _paths.py.executor": "Run",
     "Python tests.Python tests in test_first_token.py.executor": "Run",
     "Python tests.Python tests in test_lexer.py.executor": "Run",
+    "Python tests.Python tests in tests (1).executor": "Run",
     "Python tests.Python tests in tests.executor": "Run",
     "Python.build.executor": "Run",
     "Python.draw_dfa.executor": "Run",
     "Python.funny_parser.executor": "Run",
     "Python.minimize.executor": "Run",
     "Python.scan_my_example.executor": "Run",
+    "Python.semantic_cli.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "master",
-    "last_opened_file_path": "/home/levan/PycharmProjects/TVDSL/Parser",
+    "last_opened_file_path": "/home/levan/PycharmProjects/TVDSL",
+    "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
     "settings.editor.selected.configurable": "reference.settingsdialog.project.grazie"
@@ -95,6 +177,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/Parser" />
       <recent name="$PROJECT_DIR$/Lexer" />
       <recent name="$PROJECT_DIR$/Lexer/tests" />
@@ -105,32 +188,7 @@
       <recent name="$PROJECT_DIR$/Lexer/report_assets" />
     </key>
   </component>
-  <component name="RunManager" selected="Python tests.Python tests in tests">
-    <configuration name="build" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="TVDSL" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Lexer" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Lexer/build.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
+  <component name="RunManager" selected="Python tests.Python tests for Semantics._paths.TestIsValid">
     <configuration name="scan_my_example" type="PythonConfigurationType" factoryName="Python">
       <module name="TVDSL" />
       <option name="ENV_FILES" value="" />
@@ -144,9 +202,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Lexer/build.py" />
       <option name="PARAMETERS" value="--scan examples/fib.fun" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -156,7 +214,32 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests in /home/levan/PycharmProjects/TVDSL/Lexer/tests/test_first_token.py" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="semantic_cli" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="TVDSL" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Semantics" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Semantics/semantic_cli.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Python tests for Semantics._paths.TestIsValid" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="TVDSL" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -166,11 +249,47 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;$PROJECT_DIR$/Lexer/tests/test_first_token.py&quot;" />
+      <option name="_new_target" value="&quot;Semantics._paths.TestIsValid&quot;" />
+      <option name="_new_targetType" value="&quot;PYTHON&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Python tests in _paths.py" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+      <module name="TVDSL" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;$PROJECT_DIR$/Semantics/_paths.py&quot;" />
+      <option name="_new_targetType" value="&quot;PATH&quot;" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Python tests in tests (1)" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+      <module name="TVDSL" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Semantics/tests" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
+      <option name="_new_additionalArguments" value="&quot;&quot;" />
+      <option name="_new_target" value="&quot;$PROJECT_DIR$/Semantics/tests&quot;" />
       <option name="_new_targetType" value="&quot;PATH&quot;" />
       <method v="2" />
     </configuration>
@@ -184,9 +303,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="false" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
       <option name="_new_target" value="&quot;$PROJECT_DIR$/Parser/tests&quot;" />
       <option name="_new_targetType" value="&quot;PATH&quot;" />
@@ -194,23 +313,27 @@
     </configuration>
     <list>
       <item itemvalue="Python.scan_my_example" />
-      <item itemvalue="Python.build" />
+      <item itemvalue="Python.semantic_cli" />
+      <item itemvalue="Python tests.Python tests for Semantics._paths.TestIsValid" />
+      <item itemvalue="Python tests.Python tests in _paths.py" />
+      <item itemvalue="Python tests.Python tests in tests (1)" />
       <item itemvalue="Python tests.Python tests in tests" />
-      <item itemvalue="Python tests.Python tests in /home/levan/PycharmProjects/TVDSL/Lexer/tests/test_first_token.py" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Python tests.Python tests for Semantics._paths.TestIsValid" />
+        <item itemvalue="Python tests.Python tests in _paths.py" />
+        <item itemvalue="Python.semantic_cli" />
+        <item itemvalue="Python tests.Python tests in tests (1)" />
         <item itemvalue="Python tests.Python tests in tests" />
-        <item itemvalue="Python tests.Python tests in /home/levan/PycharmProjects/TVDSL/Lexer/tests/test_first_token.py" />
-        <item itemvalue="Python.build" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-PY-262.10968.92" />
-        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-PY-263.7307.206" />
+        <option value="bundled-python-sdk-34611be1ca5a-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.206" />
       </set>
     </attachedChunks>
   </component>
@@ -227,7 +350,9 @@
       <workItem from="1790318899028" duration="6144000" />
       <workItem from="1791966886124" duration="27000" />
       <workItem from="1792030147765" duration="2543000" />
-      <workItem from="1792136533352" duration="3100000" />
+      <workItem from="1792136533352" duration="3213000" />
+      <workItem from="1793327997299" duration="5896000" />
+      <workItem from="1794743552156" duration="1566000" />
     </task>
     <task id="LOCAL-00001" summary="1. Kusok govna Done">
       <option name="closed" value="true" />
@@ -237,7 +362,15 @@
       <option name="project" value="LOCAL" />
       <updated>1790329569970</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="2. Boolshit Done">
+      <option name="closed" value="true" />
+      <created>1792142795758</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1792142795758</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -245,13 +378,15 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="1. Kusok govna Done" />
-    <option name="LAST_COMMIT_MESSAGE" value="1. Kusok govna Done" />
+    <MESSAGE value="2. Boolshit Done" />
+    <option name="LAST_COMMIT_MESSAGE" value="2. Boolshit Done" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/TVDSL$scan_my_example.coverage" NAME="scan_my_example Coverage Results" MODIFIED="1790247663230" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Lexer" />
-    <SUITE FILE_PATH="coverage/TVDSL$funny_parser.coverage" NAME="funny_parser Coverage Results" MODIFIED="1792031117064" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Parser" />
+    <SUITE FILE_PATH="coverage/TVDSL$semantic_cli.coverage" NAME="semantic_cli Coverage Results" MODIFIED="1793344638969" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Semantics" />
     <SUITE FILE_PATH="coverage/TVDSL$minimize.coverage" NAME="minimize Coverage Results" MODIFIED="1790324566207" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Lexer" />
-    <SUITE FILE_PATH="coverage/TVDSL$.coverage" NAME=" Coverage Results" MODIFIED="1792031091057" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Parser/tests" />
+    <SUITE FILE_PATH="coverage/TVDSL$funny_parser.coverage" NAME="funny_parser Coverage Results" MODIFIED="1792031117064" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Parser" />
+    <SUITE FILE_PATH="coverage/TVDSL$.coverage" NAME=" Coverage Results" MODIFIED="1794746096871" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/TVDSL$build.coverage" NAME="build Coverage Results" MODIFIED="1790322163317" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Lexer" />
     <SUITE FILE_PATH="coverage/TVDSL$draw_dfa.coverage" NAME="draw_dfa Coverage Results" MODIFIED="1790247152625" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Lexer" />
   </component>

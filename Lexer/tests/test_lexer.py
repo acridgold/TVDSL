@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from Lexer.lexer import build_lexer, build_single_dfa, TOKEN_DEFS, full_match, classify_first
+from lexer import build_lexer, build_single_dfa, TOKEN_DEFS, full_match, classify_first
 
 PATTERNS = {name: pat for name, pat, _skip in TOKEN_DEFS}
 
@@ -462,7 +462,7 @@ def test_lex_error_positions(lexer):
     ("uses", "KW_USES"), ("requires", "KW_REQUIRES"), ("ensures", "KW_ENSURES"),
     ("return", "KW_RETURN"), ("true", "KW_TRUE"), ("false", "KW_FALSE"),
     ("not", "KW_NOT"), ("and", "KW_AND"), ("or", "KW_OR"),
-    ("int", "KW_INT"), ("bool", "KW_BOOL"), (":", "COLON"),
+    ("int", "KW_INT"), ("bool", "KW_BOOL"), (":", "COLON"), ("var", "KW_VAR"),
 ])
 def test_hw2_tokens(lexer, word, tag):
     tokens, errors = lexer.scan(word)

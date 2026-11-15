@@ -35,6 +35,7 @@ stmt        = block
             | 'assume' expr ';'
             | 'return' expr? ';'
             | type IDENT ( '=' expr )? ';'                 (* объявление *)
+            | 'var' IDENT ( ':' type )? ( '=' expr )? ';'  (* HW3: тип выводится *)
             | IDENT '=' expr ';'                           (* присваивание *)
             | IDENT '[' expr ']' '=' expr ';'              (* обновление массива, см. п. 3 *)
             | IDENT '(' args? ')' ';'                      (* вызов как оператор *)

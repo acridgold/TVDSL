@@ -28,6 +28,16 @@ class Node:
             d[f.name] = _ser(getattr(self, f.name), with_pos)
         if with_pos:
             d["pos"] = f"{self.line}:{self.col}"
+        # --- аннотации семантического анализа (HW3); у неразобранного AST их нет ---
+        ty = getattr(self, "ty", None)
+        if ty is not None:
+            d["ty"] = str(ty)         # ключ "ty": у Param/VarDecl уже есть поле "type" (аннотация в исходнике)
+        sym = getattr(self, "sym", None)
+        if sym is not None:
+            d["symbol"] = sym.to_dict()
+        callee = getattr(self, "callee", None)
+        if callee is not None:
+            d["callee"] = str(callee)
         return d
 
 
@@ -72,7 +82,7 @@ class Block(Node):
 
 @dataclass
 class VarDecl(Node):
-    type: str
+    type: Optional[str]          # None для `var x ...` (тип выводится, HW3)
     name: str
     init: Optional["Expr"]
 
@@ -193,7 +203,9 @@ def _head(node: Node, with_pos: bool) -> str:
         if not isinstance(v, (Node, list)):
             scal.append(f"{f.name}={v!r}")
     pos = f" @{node.line}:{node.col}" if with_pos else ""
-    return type(node).__name__ + (" " + " ".join(scal) if scal else "") + pos
+    ty = getattr(node, "ty", None)
+    typ = f" : {ty}" if ty is not None else ""
+    return type(node).__name__ + (" " + " ".join(scal) if scal else "") + pos + typ
 
 
 def _pretty(node, depth, label, out, with_pos):

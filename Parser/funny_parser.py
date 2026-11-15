@@ -13,8 +13,7 @@
 хотя бы один токен, либо выходит из цикла (см. parse_block / parse_program),
 поэтому на любом входе парсер завершается.
 """
-import os
-import sys
+
 from dataclasses import dataclass
 from typing import List, Optional
 
@@ -23,9 +22,12 @@ from ast_nodes import (
     If, Index, IntLit, Node, Param, Program, Return, Store, Unary, Var,
     VarDecl, While,
 )
+import os
+import sys
 
+# Лексер лежит в соседней папке Lexer/ (его модули импортируют друг друга без пакета)
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Lexer"))
-from lexer import Token, build_lexer
+from lexer import Token, build_lexer  # noqa: E402
 
 # Как называть ожидаемый токен в сообщениях
 EXPECT_TEXT = {
@@ -37,7 +39,7 @@ EXPECT_TEXT = {
 
 CMP_OPS = {"EQEQ", "NEQ", "LT", "LE", "GT", "GE"}
 STMT_START = {"LBRACE", "KW_IF", "KW_WHILE", "KW_ASSERT", "KW_ASSUME",
-              "KW_RETURN", "KW_INT", "KW_BOOL"}
+              "KW_RETURN", "KW_INT", "KW_BOOL", "KW_VAR"}
 OPEN_BRACKET = {"LPAREN": "(", "LBRACKET": "[", "LBRACE": "{"}
 
 
@@ -290,7 +292,18 @@ class Parser:
             name = self.expect("IDENT", "имя переменной")
             init = self.parse_expr() if self.match("ASSIGN") else None
             self.expect("SEMI")
-            return VarDecl(ty, name.value, init, line=t.line, col=t.col)
+            decl = VarDecl(ty, name.value, init, line=t.line, col=t.col)
+            decl.name_pos = (name.line, name.col)          # позиция имени (для диагностик HW3)
+            return decl
+        if n == "KW_VAR":                                   # HW3: var x [: type] [= expr] ;
+            self.advance()
+            name = self.expect("IDENT", "имя переменной")
+            ty = self.parse_type() if self.match("COLON") else None
+            init = self.parse_expr() if self.match("ASSIGN") else None
+            self.expect("SEMI")
+            decl = VarDecl(ty, name.value, init, line=t.line, col=t.col)
+            decl.name_pos = (name.line, name.col)
+            return decl
         if n == "IDENT":
             nxt = self.peek(1)
             if nxt.name == "ASSIGN":

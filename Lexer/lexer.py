@@ -39,6 +39,8 @@ TOKEN_DEFS: List[Tuple[str, str, bool]] = [
     ("KW_OR", "or", False),
     ("KW_INT", "int", False),
     ("KW_BOOL", "bool", False),
+    # --- добавлено в HW3 ---
+    ("KW_VAR", "var", False),
 
     ("IDENT", "[A-Za-z_][A-Za-z_0-9]*", False),
     ("INT", "0|[1-9][0-9]*", False),

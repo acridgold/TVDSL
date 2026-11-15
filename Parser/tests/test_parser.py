@@ -390,7 +390,7 @@ def test_recovery_inside_nested_blocks():
 VOCAB = ["function", "returns", "uses", "requires", "ensures", "while", "if", "else",
          "assert", "assume", "invariant", "length", "return", "true", "false", "not",
          "and", "or", "int", "bool", "x", "y", "f", "0", "1", "42", "(", ")", "[", "]",
-         "{", "}", ",", ";", ":", "+", "-", "*", "/", "==", "!=", "<=", ">=", "<", ">",
+         "{", "}", ",", ";", ":", "var", "+", "-", "*", "/", "==", "!=", "<=", ">=", "<", ">",
          "=", "@", "ф"]
 
 
@@ -436,3 +436,32 @@ def test_parser_handles_long_input():
     body = "x = x + 1; " * 5000
     res = parse("function f() { %s }" % body)
     assert res.ok and len(res.program.functions[0].body.stmts) == 5000
+
+
+# ---------------------------------------------------------------------
+# 10. HW3: объявления с выводом типа `var`
+# ---------------------------------------------------------------------
+
+def test_var_decl_with_init_has_no_type():
+    s = body_of("function f() { var x = 1; }")[0]
+    assert isinstance(s, VarDecl) and s.type is None and s.name == "x"
+    assert isinstance(s.init, IntLit)
+
+
+def test_var_decl_variants():
+    a, b, c = body_of("function f() { var x; var y: int = 2; var z: bool; }")
+    assert (a.type, a.init) == (None, None)
+    assert (b.type, b.init.value) == ("int", 2)
+    assert (c.type, c.init) == ("bool", None)
+
+
+def test_decl_name_position_is_recorded():
+    s = body_of("function f() {\n    int  count = 1;\n}")[0]
+    assert s.name_pos == (2, 10)
+    v = body_of("function f() {\n  var  q = 1;\n}")[0]
+    assert v.name_pos == (2, 8)
+
+
+def test_var_requires_identifier():
+    res = parse("function f() { var = 1; }")
+    assert not res.ok and "имя переменной" in res.diagnostics[0].message
