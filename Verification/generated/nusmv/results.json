@@ -1,0 +1,487 @@
+{
+  "status": "passed",
+  "binary": "/usr/bin/NuSMV",
+  "property_runs": 30,
+  "results": [
+    {
+      "model": "original",
+      "property": "p01_no_error",
+      "formula": "AG (!error)",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/original/p01_no_error.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.0051688610001292545,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "original",
+      "property": "p02_no_overlap",
+      "formula": "G (!(req & ack))",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/original/p02_no_overlap.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.0063778280000406085,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "original",
+      "property": "p03_ack_to_idle",
+      "formula": "G (ack -> X idle)",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/original/p03_ack_to_idle.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006342681999740307,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "original",
+      "property": "p04_response",
+      "formula": "G (req -> F ack)",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/original/p04_response.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.0063734800005477155,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "original",
+      "property": "p05_recurring_ack",
+      "formula": "G F ack",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/original/p05_recurring_ack.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.0058012070003314875,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "original",
+      "property": "p06_error_reachable",
+      "formula": "EF error",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/original/p06_error_reachable.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.004639700000552693,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "fixed",
+      "property": "p01_no_error",
+      "formula": "AG (!error)",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/fixed/p01_no_error.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.004938314999890281,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "fixed",
+      "property": "p02_no_overlap",
+      "formula": "G (!(req & ack))",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/fixed/p02_no_overlap.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.0060964749991399,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "fixed",
+      "property": "p03_ack_to_idle",
+      "formula": "G (ack -> X idle)",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/fixed/p03_ack_to_idle.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006125911000708584,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "fixed",
+      "property": "p04_response",
+      "formula": "G (req -> F ack)",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/fixed/p04_response.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.00637534300039988,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "fixed",
+      "property": "p05_recurring_ack",
+      "formula": "G F ack",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/fixed/p05_recurring_ack.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.005945398999756435,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "fixed",
+      "property": "p06_error_reachable",
+      "formula": "EF error",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/fixed/p06_error_reachable.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.00538688300002832,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "error_transition",
+      "property": "p01_no_error",
+      "formula": "AG (!error)",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/error_transition/p01_no_error.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.005311069999152096,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "error_transition",
+      "property": "p02_no_overlap",
+      "formula": "G (!(req & ack))",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/error_transition/p02_no_overlap.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.005760730000474723,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "error_transition",
+      "property": "p03_ack_to_idle",
+      "formula": "G (ack -> X idle)",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/error_transition/p03_ack_to_idle.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006314308000582969,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "error_transition",
+      "property": "p04_response",
+      "formula": "G (req -> F ack)",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/error_transition/p04_response.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006609486999877845,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "error_transition",
+      "property": "p05_recurring_ack",
+      "formula": "G F ack",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/error_transition/p05_recurring_ack.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.00660231299843872,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "error_transition",
+      "property": "p06_error_reachable",
+      "formula": "EF error",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/error_transition/p06_error_reachable.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.0052281730004324345,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "overlap_labels",
+      "property": "p01_no_error",
+      "formula": "AG (!error)",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/overlap_labels/p01_no_error.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.005134756000188645,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "overlap_labels",
+      "property": "p02_no_overlap",
+      "formula": "G (!(req & ack))",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/overlap_labels/p02_no_overlap.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006320188998870435,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "overlap_labels",
+      "property": "p03_ack_to_idle",
+      "formula": "G (ack -> X idle)",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/overlap_labels/p03_ack_to_idle.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006405821000953438,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "overlap_labels",
+      "property": "p04_response",
+      "formula": "G (req -> F ack)",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/overlap_labels/p04_response.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006630936999499681,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "overlap_labels",
+      "property": "p05_recurring_ack",
+      "formula": "G F ack",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/overlap_labels/p05_recurring_ack.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006129838999186177,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "overlap_labels",
+      "property": "p06_error_reachable",
+      "formula": "EF error",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/overlap_labels/p06_error_reachable.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.005186835000131396,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "bad_ack_successor",
+      "property": "p01_no_error",
+      "formula": "AG (!error)",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/bad_ack_successor/p01_no_error.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.005168109000805998,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "bad_ack_successor",
+      "property": "p02_no_overlap",
+      "formula": "G (!(req & ack))",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/bad_ack_successor/p02_no_overlap.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006127905000539613,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "bad_ack_successor",
+      "property": "p03_ack_to_idle",
+      "formula": "G (ack -> X idle)",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/bad_ack_successor/p03_ack_to_idle.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.007284404000529321,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "model": "bad_ack_successor",
+      "property": "p04_response",
+      "formula": "G (req -> F ack)",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/bad_ack_successor/p04_response.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006216052001036587,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "bad_ack_successor",
+      "property": "p05_recurring_ack",
+      "formula": "G F ack",
+      "expected": true,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/bad_ack_successor/p05_recurring_ack.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.006492525000794558,
+      "exit_code": 0,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "model": "bad_ack_successor",
+      "property": "p06_error_reachable",
+      "formula": "EF error",
+      "expected": false,
+      "command": [
+        "/usr/bin/NuSMV",
+        "-ctt",
+        "/home/levan/PycharmProjects/TVDSL/HW05/generated/nusmv/bad_ack_successor/p06_error_reachable.smv"
+      ],
+      "method": "NuSMV/nuXmv default complete symbolic checking; no -bmc, fairness or state restriction",
+      "wall_seconds": 0.005810083999676863,
+      "exit_code": 0,
+      "actual": false,
+      "passed": true
+    }
+  ]
+}
