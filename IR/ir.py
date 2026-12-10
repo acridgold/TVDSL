@@ -76,11 +76,19 @@ class FunctionIR:
     params: list[str] = field(default_factory=list)
     instructions: list[Instruction] = field(default_factory=list)
     return_types: list[str] = field(default_factory=list)
+    # Имена именованных результатов (`returns x: int`) — для неявного return
+    # в конце тела и для JVM-обёртки.
+    result_names: list[str] = field(default_factory=list)
+    # Тип каждой переменной/временной IR (str(ftypes.Type)); нужен бэкенду,
+    # потому что TAC-инструкции не несут типов.
+    types: dict[str, str] = field(default_factory=dict)
 
     def to_dict(self):
         return {
             "name": self.name, "params": self.params,
             "return_types": self.return_types,
+            "result_names": self.result_names,
+            "types": self.types,
             "instructions": [i.to_dict() for i in self.instructions]
         }
 

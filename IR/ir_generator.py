@@ -12,6 +12,19 @@ class IRGenerator:
         self.temp_id = 0
         self.label_id = 0
         self.loop_stack = []
+        self.types = {}
+
+    @staticmethod
+    def type_name(node_or_ty):
+        ty = getattr(node_or_ty, "ty", node_or_ty)
+        return str(ty) if ty is not None else None
+
+    def note(self, name, node_or_ty):
+        """Запомнить тип IR-имени: TAC сам по себе нетипизирован."""
+        ty = self.type_name(node_or_ty)
+        if name and ty and ty not in ("?", "<error>", "None"):
+            self.types[name] = ty
+        return name
 
     @staticmethod
     def symbol_name(name, sym=None, fallback_pos=None):
@@ -41,37 +54,45 @@ class IRGenerator:
 
     def expr(self, node):
         from ast_nodes import IntLit, BoolLit, Var, Unary, Binary, Index, Store, Call
-        if isinstance(node, IntLit):
-            t = self.temp(); self.emit("const", t, (node.value,), node); return t
-        if isinstance(node, BoolLit):
-            t = self.temp(); self.emit("const", t, (node.value,), node); return t
+        if isinstance(node, (IntLit, BoolLit)):
+            t = self.temp(); self.emit("const", t, (node.value,), node)
+            self.note(t, "bool" if isinstance(node, BoolLit) else "int")
+            return t
         if isinstance(node, Var):
-            # Имена символов уникализируются идентификатором объекта Symbol.
+            # Имена символов уникализируются позицией объявления Symbol.
             sym = getattr(node, "sym", None)
             name = self.symbol_name(node.name, sym, (node.line, node.col))
-            t = self.temp(); self.emit("move", t, (name,), node); return t
+            t = self.temp(); self.emit("move", t, (name,), node)
+            self.note(t, getattr(sym, "type", None) or node)
+            return t
         if isinstance(node, Unary):
             a = self.expr(node.operand)
-            t = self.temp(); self.emit("neg" if node.op == "-" else "not", t, (a,), node); return t
+            t = self.temp(); self.emit("neg" if node.op == "-" else "not", t, (a,), node)
+            self.note(t, node); return t
         if isinstance(node, Binary):
             # and/or в Funny представлены обычными булевыми операциями.
             a, b = self.expr(node.left), self.expr(node.right)
             t = self.temp()
             op = {"and": "and", "or": "or"}.get(node.op, node.op)
-            self.emit(op, t, (a, b), node); return t
+            self.emit(op, t, (a, b), node)
+            self.note(t, node); return t
         if isinstance(node, Index):
             arr, idx = self.expr(node.array), self.expr(node.index)
-            t = self.temp(); self.emit("load", t, (arr, idx), node); return t
+            t = self.temp(); self.emit("load", t, (arr, idx), node)
+            self.note(t, node); return t
         if isinstance(node, Store):
             arr, idx, val = self.expr(node.array), self.expr(node.index), self.expr(node.value)
-            t = self.temp(); self.emit("store", t, (arr, idx, val), node); return t
+            t = self.temp(); self.emit("store", t, (arr, idx, val), node)
+            self.note(t, node); return t
         if isinstance(node, Call):
             args = [self.expr(a) for a in node.args]
             t = self.temp()
-            if _type_name(getattr(node, "ty", None)) == "void":
+            ty = _type_name(getattr(node, "ty", None))
+            if ty == "void":
                 self.emit("call_void", None, (node.name, *args), node)
                 return "void"
             self.emit("call", t, (node.name, *args), node)
+            self.note(t, node)
             return t
         raise TypeError(f"Неподдерживаемое выражение IR: {type(node).__name__}")
 
@@ -81,22 +102,19 @@ class IRGenerator:
         if isinstance(node, Block):
             for s in node.stmts: self.stmt(s)
         elif isinstance(node, VarDecl):
+            sym = getattr(node, "sym", None)
+            target = self.symbol_name(node.name, sym, getattr(node, "name_pos", (node.line, node.col)))
+            self.note(target, node)
             if node.init is not None:
                 value = self.expr(node.init)
-                sym = getattr(node, "sym", None)
-                target = self.symbol_name(node.name, sym, getattr(node, "name_pos", (node.line, node.col)))
                 self.emit("move", target, (value,), node)
         elif isinstance(node, Assign):
             value = self.expr(node.value)
-            if node.sugar:
-                # Store сам по себе возвращает обновлённый массив; сохраняем его.
-                sym = getattr(node, "sym", None)
-                target = self.symbol_name(node.target, sym, (node.line, node.col))
-                self.emit("move", target, (value,), node)
-            else:
-                sym = getattr(node, "sym", None)
-                target = self.symbol_name(node.target, sym, (node.line, node.col))
-                self.emit("move", target, (value,), node)
+            # Store сам по себе возвращает обновлённый массив; сохраняем его.
+            sym = getattr(node, "sym", None)
+            target = self.symbol_name(node.target, sym, (node.line, node.col))
+            self.note(target, node)
+            self.emit("move", target, (value,), node)
         elif isinstance(node, If):
             cond = self.expr(node.cond)
             then_l, else_l, end_l = self.label("if_then"), self.label("if_else"), self.label("if_end")
@@ -131,15 +149,30 @@ class IRGenerator:
         module = ModuleIR()
         for fn in program.functions:
             self.code, self.temp_id, self.label_id = [], 0, 0
+            self.types = {}
             params = []
             for p in fn.params:
                 sym = getattr(p, "sym", None)
-                params.append(self.symbol_name(p.name, sym, (p.line, p.col)))
+                name = self.symbol_name(p.name, sym, (p.line, p.col))
+                self.note(name, getattr(p, "ty", None) or p.type)
+                params.append(name)
+            result_names = []
+            for r in fn.returns:
+                name = getattr(r, "name", "")
+                if name:
+                    ir_name = self.symbol_name(name, getattr(r, "sym", None), (r.line, r.col))
+                    self.note(ir_name, getattr(r, "ty", None) or r.type)
+                    result_names.append(ir_name)
             self.stmt(fn.body)
-            # Не добавляем return автоматически: семантика Funny не гарантирует
-            # обязательный явный return для функций без результата.
-            module.functions.append(FunctionIR(fn.name, params, list(self.code),
-                                               [_type_name(getattr(r, "ty", None)) for r in fn.returns]))
+            # Именованные результаты в Funny возвращаются неявно в конце тела.
+            if result_names:
+                last = next((i for i in reversed(self.code) if i.op != "label"), None)
+                if last is None or last.op != "return":
+                    self.emit("return", args=tuple(result_names), node=fn)
+            module.functions.append(FunctionIR(
+                fn.name, params, list(self.code),
+                [_type_name(getattr(r, "ty", None)) for r in fn.returns],
+                result_names, dict(self.types)))
         return module
 
 def generate_ir(program):

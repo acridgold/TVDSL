@@ -4,7 +4,8 @@ from typing import Dict, List, Optional, Tuple
 import _paths  # noqa: F401  (подключает ../Parser и ../Lexer)
 
 from ast_nodes import (Assert, Assign, Assume, Binary, Block, BoolLit, Call, CallStmt, Function,
-                       If, Index, IntLit, Node, Program, Return, Store, Unary, Var, VarDecl, While)
+                       If, Index, IntLit, Node, Param, Program, Quantifier, Return, Store, Unary,
+                       Var, VarDecl, While)
 from funny_parser import Diagnostic, parse
 from ftypes import (BOOL, ERR, INT, VOID, Array, Multi, TVar, is_err, prune, type_from_name, unify)
 from symtab import FuncSig, Scope, Symbol
@@ -71,8 +72,9 @@ def is_ty(t, want) -> bool:
     return is_err(t) or t == want
 
 class Checker:
-    def __init__(self, program: Program):
+    def __init__(self, program: Program, strict_params: bool = False):
         self.program = program
+        self.strict_params = strict_params
         self.diags: List[SemDiagnostic] = []
         self.funcs: Dict[str, FuncSig] = {}
         self.scope: Optional[Scope] = None
@@ -155,7 +157,12 @@ class Checker:
     def collect_functions(self) -> None:
         for f in self.program.functions:
             ptypes = [type_from_name(p.type) or ERR for p in f.params]
-            rtypes = [type_from_name(r.type) or ERR for r in f.returns]
+            if getattr(f, "expr_body", False) and not f.returns:
+                # Чистая функция `f(...) => expr`: тип результата выводится
+                # из выражения (TVar разрешается при проверке `return expr`).
+                rtypes = [TVar()]
+            else:
+                rtypes = [type_from_name(r.type) or ERR for r in f.returns]
             sig = FuncSig(f.name, [p.name for p in f.params], ptypes,
                           [r.name for r in f.returns], rtypes, (f.line, f.col))
             f.sig = sig
@@ -191,8 +198,19 @@ class Checker:
                     self.err(pos, f"result '{r.name}' needs a type annotation")
                 self.declare(Symbol(r.name, ty, "result", pos, scope.depth), pos)
             r.ty = ty
-        for u in f.uses:
-            if u not in self.funcs:
+        uses_pos = getattr(f, "uses_pos", [])
+        for i, u in enumerate(f.uses):
+            pos = uses_pos[i] if i < len(uses_pos) else (f.line, f.col)
+            if ":" in u:
+                # Финальный Funny: `uses y: int` объявляет локальную переменную
+                # в области функции (до тела), а не имя вызываемой функции.
+                name, tyname = u.split(":", 1)
+                ty = type_from_name(tyname)
+                if ty is None:
+                    self.err(pos, f"local '{name}' has unknown type '{tyname}'")
+                    ty = ERR
+                self.declare(Symbol(name, ty, "local", pos, scope.depth), pos)
+            elif u not in self.funcs:
                 self.err((f.line, f.col), f"unknown function '{u}' in uses clause")
         for e in f.requires:
             self.expect_bool(e, "requires clause")
@@ -201,6 +219,16 @@ class Checker:
 
         for s in f.body.stmts:
             self.check_stmt(s)
+        if getattr(f, "expr_body", False) and not f.returns:
+            rt = prune(sig.result_types[0])
+            if isinstance(rt, TVar) or is_err(rt):
+                self.err((f.line, f.col),
+                         f"cannot infer result type of pure function '{f.name}'")
+                rt = ERR
+            r = Param("", None, line=f.line, col=f.col)
+            r.ty = rt
+            f.returns = [r]
+            sig.result_types[0] = rt
         self.pop()
         self.cur = None
 
@@ -269,10 +297,20 @@ class Checker:
         s.ty = ty
         s.sym = sym
 
+    def _param_write(self, sym, name: str, pos) -> None:
+        """Финальный Funny: параметры неизменяемы, включая элементы массивов."""
+        if self.strict_params and sym is not None and sym.kind == "param":
+            self.err(pos, f"cannot assign to parameter '{name}'")
+
     def stmt_assign(self, s: Assign) -> None:
         if s.sugar:                                         # a[i] = e  ->  Store (проверяется в check_expr)
+            before = len(self.diags)
             s.ty = self.check_expr(s.value)
             s.sym = getattr(s.value.array, "sym", None)
+            # Не каскадим: если само выражение уже ошибочно, сообщение о
+            # неизменяемом параметре только зашумило бы диагностику.
+            if len(self.diags) == before:
+                self._param_write(s.sym, s.target, (s.line, s.col))
             return
         sym = self.lookup_var(s.target, (s.line, s.col))
         vt = self.check_expr(s.value)
@@ -281,7 +319,9 @@ class Checker:
             return
         s.sym = sym
         s.ty = sym.type
-        self.require_assignable(sym.type, vt, s.value)      # для TVar: унификация = первое присваивание
+        ok = self.require_assignable(sym.type, vt, s.value)  # для TVar: унификация = первое присваивание
+        if ok:
+            self._param_write(sym, s.target, (s.line, s.col))
 
     def stmt_return(self, s: Return) -> None:
         sig = self.cur
@@ -349,6 +389,16 @@ class Checker:
             if not is_ty(ot, want):
                 self.err((e.line, e.col), f"operator '{e.op}' expects {name} operand, got {d(ot)}")
             return want
+        if isinstance(e, Quantifier):
+            self.push("quantifier")
+            self.declare(Symbol(e.var, INT, "local", (e.line, e.col), self.scope.depth),
+                         (e.line, e.col))
+            bt = self.check_expr(e.body)
+            if not is_ty(bt, BOOL):
+                self.err((e.line, e.col),
+                         f"quantifier body must be bool, got {d(bt)}")
+            self.pop()
+            return BOOL
         if isinstance(e, Binary):
             return self.check_binary(e)
         if isinstance(e, Index):
@@ -445,16 +495,17 @@ class Checker:
 
 # ---------------------------------------------------------------------- публичный API
 
-def check_program(program: Program, syntax: Optional[List[Diagnostic]] = None) -> CheckResult:
-    ck = Checker(program)
+def check_program(program: Program, syntax: Optional[List[Diagnostic]] = None,
+                  strict_params: bool = False) -> CheckResult:
+    ck = Checker(program, strict_params=strict_params)
     ck.run()
     return CheckResult(program, syntax or [], ck.diags, ck.funcs, ck.scope_log, True)
 
 
-def check_text(text: str) -> CheckResult:
+def check_text(text: str, strict_params: bool = False) -> CheckResult:
     """Текст -> лексер -> парсер (HW2) -> семантика. Если есть синтаксические
     ошибки, AST частичный и семантика НЕ запускается (иначе — ложные «необъявленные» имена)."""
     res = parse(text)
     if not res.ok:
         return CheckResult(res.program, list(res.diagnostics), [], {}, [], False)
-    return check_program(res.program)
+    return check_program(res.program, strict_params=strict_params)
