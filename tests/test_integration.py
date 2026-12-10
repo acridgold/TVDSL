@@ -123,6 +123,21 @@ main(n: int) returns r: bool { r = minus(n, 2, 3); }
     assert _run(tmp_path, src, [5]).stdout.strip() == "false"
 
 
+def test_type_error_has_position(tmp_path):
+    src = "main(n: int) returns r: int {\n  r = true;\n}\n"
+    with pytest.raises(CompileError) as e:
+        _compile(tmp_path, src)
+    assert any("2:" in x and "cannot assign bool to int" in x
+               for x in e.value.lines)
+
+
+def test_syntax_error_has_position(tmp_path):
+    src = "main(n: int) returns r: int {\n  r = (n + 1;\n}\n"
+    with pytest.raises(CompileError) as e:
+        _compile(tmp_path, src)
+    assert any("2:" in x for x in e.value.lines)
+
+
 def test_param_write_is_rejected(tmp_path):
     src = 'function f(a: int[]) {\n  a[0] = 1;\n}\n'
     with pytest.raises(CompileError) as e:

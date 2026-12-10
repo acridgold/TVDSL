@@ -150,7 +150,7 @@ docs/                   отчёты T0/T1/финал
 
 ```bash
 python3 -m pytest -q
-# 390 passed
+# 392 passed
 ```
 
 HW5/HW6 — отдельные исследовательские этапы со своими модулями `checker.py`;
