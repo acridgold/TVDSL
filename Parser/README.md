@@ -19,7 +19,7 @@ Python 3.10+, без внешних зависимостей (для тесто�
 | `ast_nodes.py` | узлы AST, `to_json`, `pretty` |
 | `cli.py` | командная строка |
 | `grammar.txt` | финальная грамматика, приоритеты, обоснование LL(1), допущения |
-| `tests/test_parser.py` | 99 тестов парсера (позитивные, негативные, снимки AST, фаззинг) |
+| `tests/test_parser.py` | 103 теста парсера (позитивные, негативные, снимки AST, фаззинг) |
 | `../Lexer/tests/test_lexer.py` | тесты лексера (HW1 + позиции) |
 | `tests/programs/ok_*.fun`, `tests/snapshots/*.json` | позитивные программы и эталонные AST |
 | `examples/` | `fib.fun` (верная), `errors.fun` (с ошибками) |

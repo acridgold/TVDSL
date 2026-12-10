@@ -131,8 +131,8 @@ funnyc/                 единый CLI и JVM-бэкенд
   driver.py             склейка этапов
   jvm.py                TAC → JVM bytecode, синтетический main, рантайм
   classfile.py          writer class-файлов (constant pool, Code, метки)
-Lexer/                  HW1: regex→NFA→DFA→min-DFA, токены, 82 теста
-Parser/                 HW2: LL(1)-парсер, AST, снапшоты, 99 тестов
+Lexer/                  HW1: regex→NFA→DFA→min-DFA, токены, 169 тестов
+Parser/                 HW2: LL(1)-парсер, AST, снапшоты, 103 теста
 Semantics/              HW3: типы, области видимости, контракты, 88 тестов
 IR/                     HW4: TAC, CFG, оптимизации, 4 теста
 Hoare/                  HW6: wp/VC, интерпретатор, опционально z3
