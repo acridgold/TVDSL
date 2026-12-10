@@ -1,0 +1,2 @@
+pytest>=7
+# optional: z3-solver for Hoare/smt.py
