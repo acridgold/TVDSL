@@ -186,9 +186,10 @@ def dead_code_elimination(code):
         for i in range(end - 1, start - 1, -1):
             ins = code[i]
             d = _defs(ins)
-            # load удалять нельзя: обращение к массиву может бросить
-            # IndexOutOfBoundsException, наблюдаемое рантаймом.
-            needed = bool(d & live) or ins.op == "load" or ins.has_side_effect() or ins.op not in PURE
+            # load/деление удалять нельзя: они могут бросить наблюдаемое
+            # JVM-исключение (IndexOutOfBounds / ArithmeticException).
+            needed = (bool(d & live) or ins.op in ("load", "/")
+                      or ins.has_side_effect() or ins.op not in PURE)
             if needed:
                 keep[i] = True
                 live -= d
