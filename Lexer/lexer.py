@@ -115,6 +115,15 @@ class CombinedLexer:
         start = self.dfa.start
 
         while i < n:
+            # Комментарий `//...` до конца строки. Пропускаем его явно, не
+            # полагаясь на ДКА: отрицание класса в `//[^\n]*` определено
+            # только на ASCII, а в комментариях допустим любой текст
+            # (например, кириллица). Вне комментариев non-ASCII по-прежнему
+            # считается ошибкой.
+            if text[i] == "/" and i + 1 < n and text[i + 1] == "/":
+                nl = text.find("\n", i + 2)
+                i = n if nl < 0 else nl
+                continue
             state = start
             last_accept: Optional[Tuple[int, str]] = None
             j = i

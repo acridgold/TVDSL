@@ -1,0 +1,84 @@
+ltl mutex: [] (! ((in_cs[0]) && (in_cs[1])))
+starting claim 1
+Never claim moves to line 4	[(1)]
+  2:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:11 (state 1)	[turn = other]
+  4:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:12 (state 2)	[want[id] = 1]
+		want[0] = 0
+		want[1] = 1
+  6:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:15 (state 3)	[(1)]
+  8:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:18 (state 8)	[in_cs[id] = 1]
+		in_cs[0] = 0
+		in_cs[1] = 1
+  8:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:19 (state 9)	[assert(!((in_cs[0]&&in_cs[1])))]
+		in_cs[0] = 0
+		in_cs[1] = 1
+ 10:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:21 (state 11)	[(1)]
+ 12:	proc  0 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:11 (state 1)	[turn = other]
+		turn = 1
+ 14:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:23 (state 12)	[in_cs[id] = 0]
+		in_cs[0] = 0
+		in_cs[1] = 0
+ 14:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:24 (state 13)	[want[id] = 0]
+		want[0] = 0
+		want[1] = 0
+		in_cs[0] = 0
+		in_cs[1] = 0
+ 16:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:11 (state 1)	[turn = other]
+		turn = 0
+ 18:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:12 (state 2)	[want[id] = 1]
+		want[0] = 0
+		want[1] = 1
+ 20:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:15 (state 3)	[(1)]
+ 22:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:18 (state 8)	[in_cs[id] = 1]
+		in_cs[0] = 0
+		in_cs[1] = 1
+ 22:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:19 (state 9)	[assert(!((in_cs[0]&&in_cs[1])))]
+		in_cs[0] = 0
+		in_cs[1] = 1
+ 24:	proc  0 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:12 (state 2)	[want[id] = 1]
+		want[0] = 1
+		want[1] = 1
+ 26:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:21 (state 11)	[(1)]
+ 28:	proc  0 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:15 (state 3)	[(1)]
+ 30:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:23 (state 12)	[in_cs[id] = 0]
+		in_cs[0] = 0
+		in_cs[1] = 0
+ 30:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:24 (state 13)	[want[id] = 0]
+		want[0] = 1
+		want[1] = 0
+		in_cs[0] = 0
+		in_cs[1] = 0
+ 32:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:11 (state 1)	[turn = other]
+ 34:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:12 (state 2)	[want[id] = 1]
+		want[0] = 1
+		want[1] = 1
+ 36:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:15 (state 3)	[(1)]
+ 38:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:18 (state 8)	[in_cs[id] = 1]
+		in_cs[0] = 0
+		in_cs[1] = 1
+ 38:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:19 (state 9)	[assert(!((in_cs[0]&&in_cs[1])))]
+		in_cs[0] = 0
+		in_cs[1] = 1
+ 40:	proc  0 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:18 (state 8)	[in_cs[id] = 1]
+		in_cs[0] = 1
+		in_cs[1] = 1
+spin: /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:19, Error: assertion violated
+spin: text of failed assertion: assert(!((in_cs[0]&&in_cs[1])))
+ 40:	proc  0 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:19 (state 9)	[assert(!((in_cs[0]&&in_cs[1])))]
+		in_cs[0] = 1
+		in_cs[1] = 1
+spin: trail ends after 40 steps
+#processes: 2
+		want[0] = 1
+		want[1] = 1
+		in_cs[0] = 1
+		in_cs[1] = 1
+		turn = 0
+ 40:	proc  1 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:21 (state 11)
+		worker(1):other = 0
+		worker(1):id = 1
+ 40:	proc  0 (worker:1) /home/levan/PycharmProjects/TVDSL/ModelChecking/peterson_broken.pml:21 (state 11)
+		worker(0):other = 1
+		worker(0):id = 0
+ 40:	proc  - (mutex:1) _spin_nvr.tmp:2 (state 6)
+2 processes created

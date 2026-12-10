@@ -1,0 +1,49 @@
+never mutex {    /* !([] (! ((in_cs[0]) && (in_cs[1])))) */
+T0_init:
+	do
+	:: atomic { (! ((! ((in_cs[0]) && (in_cs[1]))))) -> assert(!(! ((! ((in_cs[0]) && (in_cs[1])))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never intent0 {    /* !([] ((! (in_cs[0])) || (want[0]))) */
+T0_init:
+	do
+	:: atomic { (! (((! (in_cs[0])) || (want[0])))) -> assert(!(! (((! (in_cs[0])) || (want[0]))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never turn0 {    /* !([] ((! ((in_cs[0]) && (want[1]))) || ((turn==0)))) */
+T0_init:
+	do
+	:: atomic { (! (((! ((in_cs[0]) && (want[1]))) || ((turn==0))))) -> assert(!(! (((! ((in_cs[0]) && (want[1]))) || ((turn==0)))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never starvation0 {    /* !([] ((! (want[0])) || (<> (in_cs[0])))) */
+T0_init:
+	do
+	:: (! ((! (want[0]))) && ! ((in_cs[0]))) -> goto accept_S4
+	:: (1) -> goto T0_init
+	od;
+accept_S4:
+	do
+	:: (! ((in_cs[0]))) -> goto accept_S4
+	od;
+}
+never progress {    /* !([] (<> ((in_cs[0]) || (in_cs[1])))) */
+T0_init:
+	do
+	:: (! (((in_cs[0]) || (in_cs[1])))) -> goto accept_S4
+	:: (1) -> goto T0_init
+	od;
+accept_S4:
+	do
+	:: (! (((in_cs[0]) || (in_cs[1])))) -> goto accept_S4
+	od;
+}
