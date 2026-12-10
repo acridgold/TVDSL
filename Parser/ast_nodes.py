@@ -179,6 +179,15 @@ class Call(Node):
     args: List["Expr"]
 
 
+@dataclass
+class Quantifier(Node):
+    """Квантор контракта: forall(j: int | body) / exists(j: int | body)."""
+    kind: str                    # "forall" | "exists"
+    var: str
+    var_type: str
+    body: "Expr"
+
+
 Expr = Node
 
 

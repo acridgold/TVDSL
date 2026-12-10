@@ -19,7 +19,7 @@ from typing import List, Optional
 
 from ast_nodes import (
     Assert, Assign, Assume, Binary, Block, BoolLit, Call, CallStmt, Function,
-    If, Index, IntLit, Node, Param, Program, Return, Store, Unary, Var,
+    If, Index, IntLit, Node, Param, Program, Quantifier, Return, Store, Unary, Var,
     VarDecl, While,
 )
 import os
@@ -34,7 +34,7 @@ EXPECT_TEXT = {
     "IDENT": "идентификатор",
     "LPAREN": "'('", "RPAREN": "')'", "LBRACKET": "'['", "RBRACKET": "']'",
     "LBRACE": "'{'", "RBRACE": "'}'", "SEMI": "';'", "ASSIGN": "'='",
-    "COMMA": "','", "COLON": "':'",
+    "COMMA": "','", "COLON": "':'", "ARROW": "'=>'", "PIPE": "'|'",
 }
 
 CMP_OPS = {"EQEQ", "NEQ", "LT", "LE", "GT", "GE"}
@@ -136,12 +136,17 @@ class Parser:
         functions: List[Function] = []
         while not self.at("EOF"):
             if self.at("KW_FUNCTION"):
-                functions.append(self.parse_function())
+                functions.append(self.parse_function(legacy=True))
+            elif self.at("IDENT") and self.peek(1).name == "LPAREN":
+                # Финальный синтаксис Funny из ТЗ: имя функции без `function`.
+                functions.append(self.parse_function(legacy=False))
             else:
                 self.report(self.fail(
                     f"ожидалось 'function', найдено {describe(self.peek())}"))
-                while not self.at("EOF", "KW_FUNCTION"):    # пропускаем весь мусор разом
-                    self.advance()
+                while not self.at("EOF", "KW_FUNCTION"):
+                    if self.at("IDENT") and self.peek(1).name == "LPAREN":
+                        break
+                    self.advance()                      # пропускаем весь мусор разом
         if not functions and not self.diags:
             e = self.peek()
             self.diags.append(Diagnostic(
@@ -150,38 +155,61 @@ class Parser:
 
     # ---- функция ---------------------------------------------------------
 
-    def parse_function(self) -> Function:
-        kw = self.advance()                                 # 'function'
+    def parse_function(self, legacy: bool = True) -> Function:
+        if legacy:
+            kw = self.advance()                             # 'function'
+        else:
+            kw = self.peek()                                # имя функции без 'function'
         name, params, returns = "", [], []
         uses: List[str] = []
+        uses_pos: List[tuple] = []
         requires: List[Node] = []
         ensures: List[Node] = []
+        expr_body = False
         try:
             name = self.expect("IDENT", "имя функции").value
             lp = self.expect("LPAREN")
             params = self.parse_params()
             self.expect("RPAREN", opener=lp)
-            if self.match("KW_RETURNS"):
-                returns = self.parse_returns()
-            while self.at("KW_USES", "KW_REQUIRES", "KW_ENSURES"):
+            # Финальный Funny допускает любой порядок заголовочных секций:
+            # requires ... returns ... ensures ... uses ... { ... }
+            while self.at("KW_RETURNS", "KW_USES", "KW_REQUIRES", "KW_ENSURES"):
                 clause = self.advance()
-                if clause.name == "KW_USES":
-                    uses.append(self.expect("IDENT").value)
-                    while self.match("COMMA"):
-                        uses.append(self.expect("IDENT").value)
+                if clause.name == "KW_RETURNS":
+                    returns = self.parse_returns()
+                elif clause.name == "KW_USES":
+                    entries, positions = self.parse_uses()
+                    uses.extend(entries)
+                    uses_pos.extend(positions)
                 elif clause.name == "KW_REQUIRES":
                     requires.append(self.parse_expr())
                 else:
                     ensures.append(self.parse_expr())
-            if not self.at("LBRACE"):
-                raise self.fail(f"ожидалось '{{' (тело функции), найдено {describe(self.peek())}")
+            if self.at("ARROW"):
+                # Чистая функция: name(params) => expr  <=>  { return expr; }
+                arrow = self.advance()
+                value = self.parse_expr()
+                self.match("SEMI")
+                expr_body = True
+                body = Block([Return(value, line=arrow.line, col=arrow.col)],
+                             line=arrow.line, col=arrow.col)
+            else:
+                if not self.at("LBRACE"):
+                    raise self.fail(f"ожидалось '{{' (тело функции) или '=>', найдено {describe(self.peek())}")
+                body = self.parse_block()
         except ParseError as e:
             self.report(e)
             while not self.at("LBRACE", "KW_FUNCTION", "EOF"):   # синхронизация: к телу или следующей функции
+                if not legacy and self.at("IDENT") and self.peek(1).name == "LPAREN":
+                    break
                 self.advance()
-        body = self.parse_block() if self.at("LBRACE") else Block([], line=self.peek().line, col=self.peek().col)
-        return Function(name, params, returns, uses, requires, ensures, body,
-                        line=kw.line, col=kw.col)
+            body = self.parse_block() if self.at("LBRACE") else Block([], line=self.peek().line, col=self.peek().col)
+            expr_body = False
+        fn = Function(name, params, returns, uses, requires, ensures, body,
+                      line=kw.line, col=kw.col)
+        fn.expr_body = expr_body
+        fn.uses_pos = uses_pos
+        return fn
 
     def parse_params(self) -> List[Param]:
         params: List[Param] = []
@@ -217,8 +245,27 @@ class Parser:
                 raise self.fail("в 'returns (...)' ожидался хотя бы один результат")
             self.expect("RPAREN", opener=lp)
             return res
+        if self.at("IDENT") and self.peek(1).name == "COLON":
+            name = self.advance()
+            self.advance()                               # ':'
+            return [Param(name.value, self.parse_type(), line=name.line, col=name.col)]
         t = self.peek()
         return [Param("", self.parse_type(), line=t.line, col=t.col)]
+
+    def parse_uses(self):
+        """`uses h, k` (HW2) или `uses y: int, i: int, t: int` (финальный Funny)."""
+        entries: List[str] = []
+        positions: List[tuple] = []
+        while True:
+            name = self.expect("IDENT", "имя локальной переменной")
+            positions.append((name.line, name.col))
+            if self.match("COLON"):
+                entries.append(f"{name.value}:{self.parse_type()}")
+            else:
+                entries.append(name.value)
+            if not self.match("COMMA"):
+                break
+        return entries, positions
 
     # ---- операторы --------------------------------------------------------------
 
@@ -425,6 +472,17 @@ class Parser:
                 self.advance()
                 raise self.fail(f"после 'length' ожидалась '(', найдено {describe(self.peek())}")
             return self.parse_call(t)
+        if n in ("KW_FORALL", "KW_EXISTS"):
+            kw = self.advance()
+            lp = self.expect("LPAREN")
+            var = self.expect("IDENT", "имя связанной переменной")
+            self.expect("COLON")
+            ty = self.parse_type()
+            self.expect("PIPE")
+            body = self.parse_expr()
+            self.expect("RPAREN", opener=lp)
+            return Quantifier("forall" if n == "KW_FORALL" else "exists",
+                              var.value, ty, body, line=kw.line, col=kw.col)
         if n == "LPAREN":
             lp = self.advance()
             e = self.parse_expr()

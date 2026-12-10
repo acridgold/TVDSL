@@ -41,6 +41,9 @@ TOKEN_DEFS: List[Tuple[str, str, bool]] = [
     ("KW_BOOL", "bool", False),
     # --- добавлено в HW3 ---
     ("KW_VAR", "var", False),
+    # --- добавлено для финальной грамматики Funny (контракты/чистые функции) ---
+    ("KW_FORALL", "forall", False),
+    ("KW_EXISTS", "exists", False),
 
     ("IDENT", "[A-Za-z_][A-Za-z_0-9]*", False),
     ("INT", "0|[1-9][0-9]*", False),
@@ -57,6 +60,8 @@ TOKEN_DEFS: List[Tuple[str, str, bool]] = [
     ("COMMA", ",", False),
     ("SEMI", ";", False),
     ("COLON", ":", False),
+    ("PIPE", "\\|", False),
+    ("ARROW", "=>", False),
 
     ("EQEQ", "==", False),
     ("NEQ", "!=", False),
