@@ -1,0 +1,104 @@
+=== clamp_at  (examples/negative/clamp_wrong_post.fun) ===
+P (requires): 0 <= i and i < length(a) and lo <= hi
+Q (ensures):  lo <= a[i] and a[i] <= hi
+
+-- вывод wp --
+    [store] a[i] = lo;   (стр. 6)
+        Q  = lo <= a[i] and a[i] <= hi
+        wp = 0 <= i and i < length(a) and lo <= hi
+[if] if (a[i] < lo) ...   (стр. 6)
+    Q  = lo <= a[i] and a[i] <= hi
+    wp = 0 <= i and i < length(a) and (a[i] < lo => 0 <= i and i < length(a) and lo <= hi) and (a[i] >= lo => lo <= a[i] and a[i] <= hi)
+
+-- условия верификации --
+VC0 [main] clamp_at: P ⇒ wp(тело, Q)
+    0 <= i and i < length(a) and lo <= hi => 0 <= i and i < length(a) and (a[i] < lo => 0 <= i and i < length(a) and lo <= hi) and (a[i] >= lo => lo <= a[i] and a[i] <= hi)
+    -> область: КОНТРПРИМЕР {'a': [2, 1, -1], 'hi': 0, 'i': 1, 'lo': -1} (формула ложна); z3: counterexample [hi = 0, a__len = 1, i = 0, a = K(Int, 1), lo = 0]
+
+-- запуск на входах: наборов 5000, P выполнено 834, Q+инварианты ок 692, провалов 5
+   провал: вход {'a': [2, 2], 'i': 0, 'lo': 1, 'hi': 1}: AssertFail: постусловие Q ложно
+   провал: вход {'a': [0, 1, 1], 'i': 0, 'lo': -3, 'hi': -3}: AssertFail: постусловие Q ложно
+   провал: вход {'a': [-1, 1, 0], 'i': 2, 'lo': -3, 'hi': -3}: AssertFail: постусловие Q ложно
+   провал: вход {'a': [-1, 1, 2], 'i': 2, 'lo': -3, 'hi': 0}: AssertFail: постусловие Q ложно
+   провал: вход {'a': [0, 2, 0], 'i': 1, 'lo': -3, 'hi': -2}: AssertFail: постусловие Q ложно
+
+=== divmod  (examples/negative/divmod_no_b.fun) ===
+P (requires): a >= 0 and b > 0
+Q (ensures):  a == q * b + r and 0 <= r and r < b
+
+-- вывод wp --
+    [assign] q = q + 1;   (стр. 13)
+        Q  = a == q * b + r and 0 <= r
+        wp = a == (q + 1) * b + r and 0 <= r
+    [assign] r = r - b;   (стр. 12)
+        Q  = a == (q + 1) * b + r and 0 <= r
+        wp = a == (q + 1) * b + (r - b) and 0 <= r - b
+[while] while (r >= b) ...   (стр. 9)   // wp цикла = инвариант; остальное — побочные VC
+    Q  = a == q * b + r and 0 <= r and r < b
+    wp = a == q * b + r and 0 <= r
+[assign] r = a;   (стр. 7)
+    Q  = a == q * b + r and 0 <= r
+    wp = a == q * b + a and 0 <= a
+[assign] q = 0;   (стр. 6)
+    Q  = a == q * b + a and 0 <= a
+    wp = 0 <= a
+
+-- условия верификации --
+VC0 [main] divmod: P ⇒ wp(тело, Q)
+    a >= 0 and b > 0 => 0 <= a
+    -> область: ок (81 наборов); z3: proved
+VC1 [preserve] цикл (стр. 9): инвариант сохраняется
+    a == q * b + r and 0 <= r and r >= b => a == (q + 1) * b + (r - b) and 0 <= r - b
+    -> область: ок (6561 наборов); z3: proved
+VC2 [exit] цикл (стр. 9): по выходу из цикла следует Q
+    true
+    -> область: ок (6561 наборов); z3: proved
+VC3 [bounded] цикл (стр. 9): variant ограничен снизу
+    a == q * b + r and 0 <= r and r >= b => r >= 0
+    -> область: ок (6561 наборов); z3: proved
+VC4 [decrease] цикл (стр. 9): variant строго убывает
+    a == q * b + r and 0 <= r and r >= b and r == v0_1 => r - b < v0_1
+    -> область: КОНТРПРИМЕР {'a': 0, 'b': -2, 'q': 0, 'r': 0, 'v0_1': 0} (формула ложна); z3: counterexample [a = 0, b = 0, q = 0, v0_1 = 0, r = 0]
+
+-- запуск на входах: наборов 81, P выполнено 30, Q+инварианты ок 30, провалов 0
+
+=== sum_to  (examples/negative/sum_to_weak_inv.fun) ===
+P (requires): n >= 0
+Q (ensures):  2 * s == n * (n + 1)
+
+-- вывод wp --
+    [assign] s = s + i;   (стр. 14)
+        Q  = 0 <= i and 2 * s == i * (i + 1)
+        wp = 0 <= i and 2 * (s + i) == i * (i + 1)
+    [assign] i = i + 1;   (стр. 13)
+        Q  = 0 <= i and 2 * (s + i) == i * (i + 1)
+        wp = 0 <= i + 1 and 2 * (s + (i + 1)) == (i + 1) * (i + 1 + 1)
+[while] while (i < n) ...   (стр. 9)   // wp цикла = инвариант; остальное — побочные VC
+    Q  = 2 * s == n * (n + 1)
+    wp = 0 <= i and 2 * s == i * (i + 1)
+[assign] s = 0;   (стр. 7)
+    Q  = 0 <= i and 2 * s == i * (i + 1)
+    wp = 0 <= i and 0 == i * (i + 1)
+[assign] int i = 0;   (стр. 6)
+    Q  = 0 <= i and 0 == i * (i + 1)
+    wp = true
+
+-- условия верификации --
+VC0 [main] sum_to: P ⇒ wp(тело, Q)
+    true
+    -> область: ок (9 наборов); z3: proved
+VC1 [preserve] цикл (стр. 9): инвариант сохраняется
+    0 <= i and 2 * s == i * (i + 1) and i < n => 0 <= i + 1 and 2 * (s + (i + 1)) == (i + 1) * (i + 1 + 1)
+    -> область: ок (729 наборов); z3: proved
+VC2 [exit] цикл (стр. 9): по выходу из цикла следует Q
+    0 <= i and 2 * s == i * (i + 1) and i >= n => 2 * s == n * (n + 1)
+    -> область: КОНТРПРИМЕР {'i': 0, 'n': -3, 's': 0} (формула ложна); z3: counterexample [i = 0, s = 0, n = -6]
+VC3 [bounded] цикл (стр. 9): variant ограничен снизу
+    0 <= i and 2 * s == i * (i + 1) and i < n => n - i >= 0
+    -> область: ок (729 наборов); z3: proved
+VC4 [decrease] цикл (стр. 9): variant строго убывает
+    0 <= i and 2 * s == i * (i + 1) and i < n and n - i == v0_1 => n - (i + 1) < v0_1
+    -> область: ок (6561 наборов); z3: proved
+
+-- запуск на входах: наборов 9, P выполнено 6, Q+инварианты ок 6, провалов 0
+
